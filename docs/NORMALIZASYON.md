@@ -39,12 +39,14 @@ değişse bile geçmiş kayıt doğru kalmalıdır. Bu, 3NF ihlali değil, zaman
 |---|---|---|
 | `siparis.birim_fiyat` | `urun.fiyat` | Fiyat zam görse eski hesaplar değişmemeli |
 | `oturum.giris_ucreti` | `ayar.giris_ucreti` | Giriş ücreti değişse açık/kapanmış masaların hesabı değişmemeli |
+| `oturum.vip_uyelik` | `fn_vip_aktif` | Üyelik sonradan bitse de hesabın neden ücretsiz açıldığı kayıtlı kalmalı |
+| `vip_odeme.tutar` | `ayar.vip_haftalik_ucret` | Üyelik ücreti değişse eski ödemeler değişmemeli |
 | `odeme.tutar` | `fn_hesap_hesapla` | Tahsil edilen tutar kesinleşmiş bir finansal kayıttır |
 
 ### VIP Kulüp eklemesi (07_vip_kulup.sql)
 Yeni sütunlar yalnızca sahibi olan varlığın özelliğidir ve 3NF'yi bozmaz: `kullanici.vip_mi` / `vip_baslangic` (üyelik müşteriye ait),
-`oyun.vip_ozel` (oyuna ait), `urun_kategori.mutfak` (kategoriye ait), `ayar.vip_kat` (tek satırlık ayar). "Oturumun sahibi VIP mi"
-ve "masa VIP katta mı" saklanmaz; `fn_oturum_vip_mi` ve `masa.kat = ayar.vip_kat` ile hesaplanır (türetilmiş değer saklanmaz).
+`oyun.vip_ozel` (oyuna ait), `urun_kategori.mutfak` (kategoriye ait), `ayar.vip_kat` (tek satırlık ayar). "Üyelik şu an geçerli mi"
+ve "masa VIP katta mı" saklanmaz; `fn_vip_aktif` ve `masa.kat = ayar.vip_kat` ile hesaplanır (türetilmiş değer saklanmaz).
 `ck_kullanici_vip` (`vip_mi OR vip_baslangic IS NULL`) bayrak ile tarih arasında tutarsızlığı önler. Hepsi `NOT NULL DEFAULT false`
 olduğu için mevcut kayıtlar bozulmadan geçer.
 

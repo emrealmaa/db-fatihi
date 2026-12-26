@@ -2,7 +2,7 @@
 
 > Bu dosya `npm run db:yetki` ile otomatik üretilir: her satır, ilgili rolle veritabanına bağlanıp
 > gerçekten çalıştırılan bir sorgunun sonucudur. Yazma denemeleri geri alınır.
-> Son çalıştırma: 27.10.2026 11:50:20 · PostgreSQL
+> Son çalıştırma: 26.12.2026 17:36:36 · PostgreSQL
 
 ## Özet matris
 ✅ izin verildi · ⛔ veritabanı reddetti
@@ -24,6 +24,7 @@
 | Personel ekleme (sp_personel_ekle) | ⛔ | ⛔ | ⛔ | ✅ |
 | Parola doğrulama (fn_personel_giris) | ✅ | ⛔ | ⛔ | ✅ |
 | VIP üyelik verme (sp_musteri_vip) | ⛔ | ⛔ | ⛔ | ✅ |
+| VIP haftalık ücreti alma (sp_vip_uyelik_ode) | ⛔ | ⛔ | ✅ | ✅ |
 | VIP oyun raporu | ⛔ | ⛔ | ⛔ | ✅ |
 | Kat bazında gelir raporu | ⛔ | ⛔ | ⛔ | ✅ |
 | VIP olmayan müşteriye VIP oyun (tetikleyici) | ⛔ | ⛔ | ⛔ | ⛔ |
@@ -76,7 +77,7 @@ SELECT kullanici_adi, parola_hash FROM personel LIMIT 1
 - **giris_app:** ⛔ permission denied for table personel
 - **garson_app:** ⛔ permission denied for table personel
 - **kasiyer_app:** ⛔ permission denied for table personel
-- **yonetici_app:** `{"kullanici_adi":"yonetici","parola_hash":"$2a$06$S8qayQtuC71ajzJKnZRLSetHUd/Pwxrnovs25iXv.9Juc12r3/0I2"}`
+- **yonetici_app:** `{"kullanici_adi":"yonetici","parola_hash":"$2a$06$OCrAcJ0PvQfoIpczBb575uQdr3WB4/EhZ7oI5pqOgSuT8re6W4ByK"}`
 
 ### Masa durumu
 ```sql
@@ -177,6 +178,15 @@ CALL sp_musteri_vip(4, true)
 - **kasiyer_app:** ⛔ permission denied for procedure sp_musteri_vip
 - **yonetici_app:** çalıştı
 
+### VIP haftalık ücreti alma (sp_vip_uyelik_ode)
+```sql
+CALL sp_vip_uyelik_ode(4, 'KART', NULL, NULL, NULL)
+```
+- **giris_app:** ⛔ permission denied for procedure sp_vip_uyelik_ode
+- **garson_app:** ⛔ permission denied for procedure sp_vip_uyelik_ode
+- **kasiyer_app:** `{"p_odeme_id":2,"p_tutar":10000,"p_bitis":"2026-12-31T21:00:00.000Z"}`
+- **yonetici_app:** `{"p_odeme_id":3,"p_tutar":10000,"p_bitis":"2026-12-31T21:00:00.000Z"}`
+
 ### VIP oyun raporu
 ```sql
 SELECT ad, oturum_sayisi FROM v_vip_oyun_kullanimi LIMIT 1
@@ -197,18 +207,18 @@ SELECT kat, ciro FROM v_kat_gelir LIMIT 1
 
 ### VIP olmayan müşteriye VIP oyun (tetikleyici)
 ```sql
-DO $$ DECLARE v int; BEGIN SELECT id INTO v FROM oyun WHERE ad = 'Spirit Island'; CALL sp_oyun_baslat(3, v, NULL); END $$
+CALL sp_oyun_baslat(3, 54, NULL)
 ```
-- **giris_app:** ⛔ permission denied for table oyun
-- **garson_app:** ⛔ permission denied for table oyun
-- **kasiyer_app:** ⛔ permission denied for table oyun
-- **yonetici_app:** ⛔ procedure parameter "p_oturum_oyun_id" is an output parameter but corresponding argument is not writable
+- **giris_app:** ⛔ permission denied for procedure sp_oyun_baslat
+- **garson_app:** ⛔ VIP_OYUN_YETKISIZ: Spirit Island yalnızca VIP üyeler içindir
+- **kasiyer_app:** ⛔ VIP_OYUN_YETKISIZ: Spirit Island yalnızca VIP üyeler içindir
+- **yonetici_app:** ⛔ VIP_OYUN_YETKISIZ: Spirit Island yalnızca VIP üyeler içindir
 
 ### VIP olmayan müşteriyi VIP kata oturtma (tetikleyici)
 ```sql
 CALL sp_oturum_ac(5, 2, 4, NULL)
 ```
 - **giris_app:** ⛔ permission denied for procedure sp_oturum_ac
-- **garson_app:** ⛔ VIP_KAT_YETKISIZ: Masa 5 VIP Kulüp katında; yalnızca VIP üyeler oturabilir
-- **kasiyer_app:** ⛔ VIP_KAT_YETKISIZ: Masa 5 VIP Kulüp katında; yalnızca VIP üyeler oturabilir
-- **yonetici_app:** ⛔ VIP_KAT_YETKISIZ: Masa 5 VIP Kulüp katında; yalnızca VIP üyeler oturabilir
+- **garson_app:** ⛔ VIP_KAT_YETKISIZ: Masa 5 VIP Kulüp katında; yalnızca ücreti ödenmiş VIP üyeler oturabilir
+- **kasiyer_app:** ⛔ VIP_KAT_YETKISIZ: Masa 5 VIP Kulüp katında; yalnızca ücreti ödenmiş VIP üyeler oturabilir
+- **yonetici_app:** ⛔ VIP_KAT_YETKISIZ: Masa 5 VIP Kulüp katında; yalnızca ücreti ödenmiş VIP üyeler oturabilir

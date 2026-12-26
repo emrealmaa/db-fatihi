@@ -19,7 +19,7 @@ veritabanındaki masalar kapasitelerine uyan en küçük yuvaya yerleşir. Masal
 büyük çizilir.
 
 **VIP Kulüp.** Gelen grupların `VIP_GRUP_ORANI` (%14) kadarı VIP üyedir (2–8 kişi). Kaydı garson adına `sp_musteri_kaydet`,
-üyeliği yönetici prosedürü `sp_musteri_vip` ile yazılır (simülasyonu yönetici çalıştırır). VIP grup kulüpte yer varsa kuyruğu
+üyeliği haftalık ücret ödemesiyle (`sp_vip_uyelik_ode`) başlar (simülasyonu yönetici çalıştırır). VIP grup kulüpte yer varsa kuyruğu
 beklemeden kat 3'e çıkar; kulüp doluysa `VIP_BEKLEME_DK` (8 dk) bekler, sonra alt katlarda standart masaya oturur. Oyun seçerken
 `VIP_OYUN_OLASILIGI` (%75) ile rafta olan bir **VIP oyun** ister, yoksa standart oyun oynar. Standart gruplar VIP oyunları ve VIP
 katını hiç görmez (seçim havuzunda süzülür); veritabanındaki tetikleyiciler (`trg_vip_oyun_kontrol`, `trg_vip_kat_kontrol`) son

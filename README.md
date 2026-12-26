@@ -25,7 +25,7 @@ Tarayıcıda `http://localhost:3001` → örnek personel: `yonetici`, `kasiyer`,
    ```bash
    npm install
    npm run db:kur        # geliştirme veritabanını (karavana) sıfırdan kurar: init betikleri + örnek veri
-   npm test              # 62 veritabanı + 12 API testi (ayrı karavana_test veritabanında)
+   npm test              # 71 veritabanı + 12 API testi (ayrı karavana_test veritabanında)
    npm run api           # API (5173'teki ön yüz için)
    npm run dev -w app/web   # ön yüz geliştirme sunucusu: http://localhost:5173
    ```
@@ -43,7 +43,7 @@ Tarayıcıda `http://localhost:3001` → örnek personel: `yonetici`, `kasiyer`,
 Açıklamalı liste: [`docs/ekran/`](docs/ekran/README.md). Görüntüler `npm run db:kur` sonrası temiz seed üzerinde bir simülasyon günü çalıştırılarak alındı.
 
 ## Sunum
-[`docs/Karavana_Sunum.pptx`](docs/Karavana_Sunum.pptx): proje sunumu (16 slayt, konuşma notlarıyla); içerik ve demo akışı [`docs/SUNUM.md`](docs/SUNUM.md).
+[`docs/Karavana_Sunum.pptx`](docs/Karavana_Sunum.pptx): proje sunumu (16 slayt, konuşma notlarıyla); içerik [`docs/SUNUM.md`](docs/SUNUM.md), gösterim senaryosu [`docs/DEMO_SENARYO.md`](docs/DEMO_SENARYO.md).
 
 ## Komutlar
 | Komut | Ne yapar |
@@ -58,16 +58,18 @@ Açıklamalı liste: [`docs/ekran/`](docs/ekran/README.md). Görüntüler `npm r
 
 ## Yapı
 ```
-db/postgres/init/   01 şema · 02 fonksiyon/tetikleyici · 03 view · 04 prosedür · 05 güvenlik · 06 örnek veri
+db/postgres/init/   01 şema · 02 fonksiyon/tetikleyici · 03 view · 04 prosedür · 05 güvenlik · 06 örnek veri · 07–09 VIP Kulüp
 db/lib/             ortak bağlantı katmanı (pg veya PGlite)
 db/scripts/         kurulum, performans ve yetki kanıtı betikleri
 db/tests/           veritabanı testleri
+db/demo/            sunumda çalıştırılacak SQL (gosterim.sql)
 app/api/            Express API
 app/web/            React + Vite ön yüz
 docs/               mimari, API, ER, normalizasyon, performans, yetki, sunum, yol haritası
 ```
 
 ## Dokümanlar
+- **[SQL isterleri: kodda nerede, nasıl gösterilir](docs/SQL_ISTERLER.md)** · [Gösterim senaryosu](docs/DEMO_SENARYO.md)
 - [Mimari](docs/ARCHITECTURE.md) · [ER diyagramı](docs/ER.md) · [Normalizasyon](docs/NORMALIZASYON.md)
 - [API](docs/API.md) · [Performans](docs/PERFORMANS.md) · [Yetki ve maskeleme](docs/YETKI.md)
 - [Yol haritası ve puan kriterleri](docs/ROADMAP.md) · [Sunum içeriği](docs/SUNUM.md) · [Simülasyon](docs/SIMULASYON.md)

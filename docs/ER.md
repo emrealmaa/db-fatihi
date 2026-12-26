@@ -10,7 +10,9 @@ erDiagram
         numeric giris_ucreti "kişi başı"
         smallint secim_suresi_dk
         boolean kayit_zorunlu
+        numeric ogrenci_indirim_orani "0-1"
         smallint vip_kat "yalnızca VIP üyelerin oturduğu kat (3)"
+        numeric vip_haftalik_ucret "varsayılan 10.000"
     }
     KULLANICI {
         bigint id PK
@@ -47,6 +49,8 @@ erDiagram
         smallint min_oyuncu
         smallint max_oyuncu
         smallint sure_dk
+        smallint zorluk "1-5"
+        smallint talep "1-10"
         int toplam_adet "fiziksel kopya"
         boolean aktif
         boolean vip_ozel "yalnızca VIP üyeler oynayabilir"
@@ -55,6 +59,7 @@ erDiagram
         smallint id PK
         smallint masa_no UK
         smallint kapasite
+        smallint kat "1-3"
     }
     OTURUM {
         bigint id PK
@@ -63,7 +68,10 @@ erDiagram
         int personel_id FK "açan"
         smallint kisi_sayisi
         numeric giris_ucreti "açılıştaki ücret"
+        smallint ogrenci_sayisi
+        numeric ogrenci_orani "açılıştaki oran"
         numeric indirim_tutari
+        boolean vip_uyelik "açılışta geçerli üyelik (ücretsiz giriş)"
         timestamptz acilis
         timestamptz kapanis "NULL: açık"
     }
@@ -77,6 +85,7 @@ erDiagram
     BEKLEME {
         bigint id PK
         bigint oturum_id FK
+        int oyun_id FK
         varchar durum "BEKLIYOR|SECIM_HAKKI|..."
         timestamptz olusturma
         timestamptz secim_hakki_zamani
@@ -114,6 +123,17 @@ erDiagram
         timestamptz zaman
     }
 
+    VIP_ODEME {
+        bigint id PK
+        bigint kullanici_id FK
+        int personel_id FK "ödemeyi alan"
+        date baslangic
+        date bitis "başlangıç + 6 gün"
+        numeric tutar
+        varchar tur "NAKIT|KART|GECIS"
+        timestamptz zaman
+    }
+
     KATEGORI      ||--o{ OYUN          : "sınıflar"
     MASA          ||--o{ OTURUM        : "ağırlar"
     KULLANICI     |o--o{ OTURUM        : "açtırır"
@@ -127,6 +147,9 @@ erDiagram
     PERSONEL      ||--o{ SIPARIS       : "alır"
     OTURUM        ||--o| ODEME         : "ödenir"
     PERSONEL      ||--o{ ODEME         : "tahsil eder"
+    OYUN          ||--o{ BEKLEME       : "beklenir"
+    KULLANICI     ||--o{ VIP_ODEME     : "öder"
+    PERSONEL      ||--o{ VIP_ODEME     : "tahsil eder"
 ```
 
 ## İlişkiler
@@ -136,7 +159,9 @@ erDiagram
 | kullanici – oturum | 0..1 : N | Kayıt zorunluysa prosedür boş geçmeye izin vermez (`ayar.kayit_zorunlu`) |
 | oturum – oyun | N : M (`oturum_oyun`) | Bir oturumda aynı anda tek aktif oyun (`uq_oturum_oyun_aktif`) |
 | oturum – urun | N : M (`siparis`) | Fiyat sipariş anında kopyalanır (tarihsel doğruluk) |
-| oturum – bekleme | 1 : N | Kuyrukta aynı anda tek aktif kayıt; tüm sistemde tek seçim hakkı |
+| oturum – bekleme | 1 : N | Bir oturumun aynı anda tek aktif sıra kaydı (`uq_bekleme_oturum_aktif`) |
 | oturum – odeme | 1 : 0..1 | `uq_odeme_oturum`; hesap bölünmez |
 | personel – oturum/siparis/odeme | 1 : N | İşlemi yapan personel `fn_aktif_personel()` ile yazılır |
-| kullanici (VIP) – oturum / oyun | – | Yeni ilişki tablosu yok: `kullanici.vip_mi`, `oyun.vip_ozel` ve `masa.kat = ayar.vip_kat` bayraklarıyla tetikleyici denetler (`trg_vip_oyun_kontrol`, `trg_vip_kat_kontrol`) |
+| oyun – bekleme | 1 : N | Her oyunun kendi sırası vardır |
+| kullanici – vip_odeme | 1 : N | Her satır bir haftalık üyelik; aynı başlangıç günü iki kez ödenemez (`uq_vip_odeme_donem`) |
+| kullanici (VIP) – oturum / oyun | – | Ayrı ilişki tablosu yok: geçerli üyelik (`fn_vip_aktif`), `oyun.vip_ozel` ve `masa.kat = ayar.vip_kat` bayraklarıyla tetikleyici denetler (`trg_vip_oyun_kontrol`, `trg_vip_kat_kontrol`) |

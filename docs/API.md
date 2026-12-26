@@ -53,6 +53,7 @@ Telefon `0532 123 45 67`, `+90 532...`, `532...` biçimlerinde gönderilebilir; 
 | GET | `/oturumlar/:oturumId/hesap` | – | `v_acik_hesaplar` + `v_oturum_siparisleri` |
 | POST | `/oturumlar/:oturumId/kapat` | `{ odemeTuru: "NAKIT" \| "KART" }` | `sp_oturum_kapat` → `{ toplam }` |
 | GET | `/raporlar/ciro` | – | `v_gunluk_ciro` (son 60 gün) |
+| POST | `/musteriler/:id/vip-odeme` | `{ odemeTuru: "NAKIT" \| "KART" }` | `sp_vip_uyelik_ode` → `{ odemeId, tutar, bitis }` |
 
 ## Yönetici
 | Yöntem | Yol | Kaynak |
@@ -63,7 +64,9 @@ Telefon `0532 123 45 67`, `+90 532...`, `532...` biçimlerinde gönderilebilir; 
 | GET | `/raporlar/urun-satis` | `v_urun_satis` |
 | GET | `/raporlar/vip-oyun-kullanimi` | `v_vip_oyun_kullanimi` (oyun başına oturum, toplam/ortalama süre, oynayan VIP) |
 | GET | `/raporlar/kat-gelir` | `v_kat_gelir` (kat ve gün bazında giriş / yemek / içecek / VIP geliri) |
-| POST | `/yonetim/musteriler/:id/vip` | `sp_musteri_vip` (`{ vip: true }` ile VIP üyelik ver, `{ vip: false }` ile geri al) |
+| GET | `/raporlar/musteri-segment` | `v_musteri_segment` (VIP / öğrenci / normal, üyelik bitişi) |
+| GET | `/raporlar/vip-uyelik-gelir` | `v_vip_uyelik_gelir` (günlük üyelik geliri) |
+| POST | `/yonetim/musteriler/:id/vip` | `sp_musteri_vip` (`{ vip: true }` ile VIP işareti ver, `{ vip: false }` ile kaldır; geçerli üyelik için ayrıca haftalık ödeme gerekir) |
 | GET/POST/PATCH/DELETE | `/yonetim/kategoriler` | `kategori` (`ad`) |
 | GET/POST/PATCH | `/yonetim/oyunlar` | `oyun` (`ad, kategori_id, min_oyuncu, max_oyuncu, sure_dk, toplam_adet, aktif, vip_ozel`) |
 | GET/POST/PATCH/DELETE | `/yonetim/urun-kategorileri` | `urun_kategori` (`ad, sira`) |
@@ -73,12 +76,12 @@ Telefon `0532 123 45 67`, `+90 532...`, `532...` biçimlerinde gönderilebilir; 
 | GET/PATCH | `/yonetim/personel` | `personel` (hash dönmez; `ad, soyad, telefon, email, rol, aktif`) |
 | POST | `/yonetim/personel` | `sp_personel_ekle` (`ad, soyad, telefon, rol, kullanici_adi, parola, email?`) |
 | POST | `/yonetim/personel/:id/parola` | `sp_personel_parola` (`{ parola }`) |
-| GET/PATCH | `/yonetim/ayar` | `ayar` (`giris_ucreti, secim_suresi_dk, kayit_zorunlu`) |
+| GET/PATCH | `/yonetim/ayar` | `ayar` (`giris_ucreti, secim_suresi_dk, kayit_zorunlu, ogrenci_indirim_orani, vip_haftalik_ucret`) |
 
 Yönetim gövdelerinde alan adları tablo sütunlarıyla aynıdır (snake_case). Oyun ve ürünler silinmez, `aktif: false` yapılır.
 
 ## Hata mesajları
-Tetikleyici hataları anlaşılır Türkçe mesaja çevrilir (HTTP 400): `VIP_OYUN_YETKISIZ` → "Bu oyun sadece VIP üyeler içindir (…)", `VIP_KAT_YETKISIZ` → "Masa N VIP Kulüp katında; yalnızca VIP üyeler oturabilir".
+Tetikleyici hataları anlaşılır Türkçe mesaja çevrilir (HTTP 400): `VIP_OYUN_YETKISIZ` → "Bu oyun sadece VIP üyeler içindir (…)", `VIP_KAT_YETKISIZ` → "Masa N VIP Kulüp katında; yalnızca ücreti ödenmiş VIP üyeler oturabilir".
 
 ## Zamanlayıcı
 Sunucu her `SECIM_KONTROL_MS` (varsayılan 15 sn) `sp_secim_suresi_doldur` çağırır; süresi dolan seçim hakkı sıradakine geçer.
