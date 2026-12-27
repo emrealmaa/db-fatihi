@@ -14,7 +14,7 @@ Seçilen yol: **PostgreSQL (RDBMS)**. Puan kriterleri `docs/ROADMAP.md` içinde.
 
 ## Kurallar
 - Şema değişikliği `db/postgres/init/NN_*.sql` dosyalarında yapılır, ardından `npm run db:kur` ve testler.
-- Yeni iş kuralına test eklenir (`db/tests/`). Seed (`06_seed.sql`) şu an GEÇİCİ örnek veri; testler seed id'lerine dayanır.
+- Yeni iş kuralına test eklenir (`db/tests/`). Seed (`06_seed.sql`) projenin örnek verisidir; testler seed id'lerine dayanır.
 - Prosedürler işlemi yapan personeli `fn_aktif_personel()` ile okur; çağıran taraf `set_config('app.personel_id', id, true)` yapmalı.
 - Uygulama rolleri tablolara doğrudan erişmez: view okur, `sp_*` prosedürlerini çağırır (bkz. `docs/ARCHITECTURE.md`).
 - Kullanıcı verisi (ad, e-posta, telefon) garson/kasiyer için daima maskeli view'dan okunur.
