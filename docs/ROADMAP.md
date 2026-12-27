@@ -12,21 +12,23 @@ Geliştiriciler: Enes Öztürk, Emre Alma. Teslim: 27 Aralık 2026 23:59 (sunum 
 - [x] VIP Kulüp: yalnızca VIP üyelerin kata ve 10 ağır oyuna erişimi, veritabanı tetikleyicisiyle (`07_vip_kulup.sql`, `08_vip_musteri.sql`)
 - [x] VIP haftalık üyelik ücreti: ödemesi geçerli üye kata ve oyunlara girer, giriş ücreti ödemez (`09_vip_haftalik.sql`)
 
-## Faz 2 – Uygulama ve ön yüz (TAMAM, gerçek veriyle deneme bekliyor)
+## Faz 2 – Uygulama ve ön yüz (TAMAM)
 - [x] Node.js + Express API, personel girişi (JWT), rol bazlı DB bağlantısı, 12 API testi
 - [x] React + Vite ön yüz: masa panosu, oyun kataloğu, bekleme sırası ve seçim, sipariş, kasa, raporlar, yönetim
 - [x] Seçim süresi zamanlayıcısı (API içinde)
-- [ ] Karavana'nın gerçek verisi (masalar, oyunlar, menü, giriş ücreti, personel) → `06_seed.sql`
-- [ ] Ekip olarak elle deneme ve geri bildirim
+- [x] Örnek veri: masalar, 50 standart ve 10 VIP oyun, menü, personel (`06_seed.sql`, `07_vip_kulup.sql`)
+- [x] Demo akışı ve SQL blokları elle denendi (27 Aralık 2026)
+
+Kapsam dışı: kafenin gerçek verisinin girilmesi. Proje örnek veriyle teslim edilir.
 
 ## Faz 3 – Kanıt ve teslim
-- [x] `EXPLAIN ANALYZE` index kanıtları betiği → `docs/PERFORMANS.md` (gerçek PostgreSQL'de yeniden çalıştırılacak)
+- [x] `EXPLAIN ANALYZE` index kanıtları betiği → `docs/PERFORMANS.md`
 - [x] Yetki/maskeleme kanıtı betiği → `docs/YETKI.md`
 - [x] ER diyagramı (`docs/ER.md`), normalizasyon ve anahtar stratejisi (`docs/NORMALIZASYON.md`)
 - [x] Sunum içeriği ve demo akışı (`docs/SUNUM.md`)
 - [x] Gerçek PostgreSQL 18'de `npm run db:performans` ve `npm run db:yetki` ile raporlar yenilendi (yetki kanıtına VIP denemeleri eklendi)
 - [x] Ekran görüntüleri alındı (`docs/ekran/`)
-- [x] Sunum şablonu dolduruldu: `docs/Karavana_Sunum.pptx` (16 slayt, konuşma notlarıyla)
+- [x] Sunum şablonu dolduruldu: `docs/Karavana_Sunum.pptx` (17 slayt, konuşma notlarıyla)
 - [x] Repo herkese açık, linki sunumda (Kaynakça)
 - [x] SQL isterleri dokümanı ve gösterim senaryosu (`docs/SQL_ISTERLER.md`, `docs/DEMO_SENARYO.md`, `db/demo/gosterim.sql`)
 - [x] Öğrenci indirimi: öğrenci başına giriş ücretinin `ayar.ogrenci_indirim_orani` kadarı (varsayılan %50), oturuma kopyalanır

@@ -43,7 +43,7 @@ Tarayıcıda `http://localhost:3001` → örnek personel: `yonetici`, `kasiyer`,
 Açıklamalı liste: [`docs/ekran/`](docs/ekran/README.md). Görüntüler `npm run db:kur` sonrası temiz seed üzerinde bir simülasyon günü çalıştırılarak alındı.
 
 ## Sunum
-[`docs/Karavana_Sunum.pptx`](docs/Karavana_Sunum.pptx): proje sunumu (16 slayt, konuşma notlarıyla); içerik [`docs/SUNUM.md`](docs/SUNUM.md), gösterim senaryosu [`docs/DEMO_SENARYO.md`](docs/DEMO_SENARYO.md).
+[`docs/Karavana_Sunum.pptx`](docs/Karavana_Sunum.pptx): proje sunumu (17 slayt, konuşma notlarıyla); içerik [`docs/SUNUM.md`](docs/SUNUM.md), gösterim senaryosu [`docs/DEMO_SENARYO.md`](docs/DEMO_SENARYO.md).
 
 ## Komutlar
 | Komut | Ne yapar |
