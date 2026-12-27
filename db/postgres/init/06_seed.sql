@@ -1,4 +1,4 @@
--- Örnek veri — GEÇİCİ. Karavana'nın gerçek masa/oyun/menü/personel verileri gelince bu dosya değişecek.
+-- Örnek veri: masalar, oyunlar, menü, personel ve müşteriler. Kişiler ve telefonlar kurgusaldır.
 -- Personel parolaları yalnızca geliştirme içindir.
 
 INSERT INTO ayar (giris_ucreti, secim_suresi_dk, kayit_zorunlu, ogrenci_indirim_orani) VALUES (100, 5, true, 0.50);
