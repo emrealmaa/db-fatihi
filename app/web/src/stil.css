@@ -84,6 +84,8 @@ small { font-size: .82em; }
 .ana-menu a { padding: .4rem .75rem; border-radius: 8px; text-decoration: none; opacity: .85; }
 .ana-menu a:hover { opacity: 1; background: rgb(255 255 255 / 10%); }
 .ana-menu a.secili { opacity: 1; background: rgb(255 255 255 / 16%); font-weight: 600; }
+.ana-menu a.kilitli { display: inline-flex; align-items: center; gap: .35rem; }
+.ana-menu a.kilitli:not(.secili, :hover) { opacity: .6; }
 .kullanici { display: flex; align-items: center; gap: .75rem; }
 .kullanici .soluk { color: inherit; opacity: .7; }
 .cikis-dugme { display: inline-flex; align-items: center; gap: .35rem; }
@@ -169,6 +171,9 @@ form.satir { align-items: flex-end; }
 .durum span { max-width: 52ch; text-wrap: pretty; }
 .durum-hata { color: var(--hata); border-style: solid; border-color: color-mix(in srgb, var(--hata) 45%, transparent); background: var(--hata-zemin); }
 .durum-hata strong { color: var(--hata); }
+.yetkisiz { padding-block: 3.5rem; gap: .75rem; }
+.yetkisiz h1 { margin: 0; }
+.yetkisiz .dugme { margin-top: .5rem; text-decoration: none; }
 
 .etiket { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .8rem; font-weight: 600; background: var(--yuzey-2); color: var(--soluk); white-space: nowrap; }
 .etiket-basari { background: var(--basari-zemin); color: var(--basari); }

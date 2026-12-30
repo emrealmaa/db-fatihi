@@ -57,6 +57,7 @@ Başlangıç: masa 1 ve 2 **Root** oynuyor (2 kopyanın ikisi de masada), masa 3
 | 9 | Garson · Masa 4 | Spirit Island → Başlat | Bu kez başlar | aynı tetikleyici |
 | 10 | Kasiyer · Kasa | Masa 4 → **Kart ile al** → **Onayla ve kapat** | **510 TL** (300 giriş − 50 öğrenci + 260 sipariş); masa boşalır | `sp_oturum_kapat` |
 | 11 | Yönetici · Raporlar | Kat geliri, Kritik stok | Kat 2 cirosu 510; Brownie ve Su kritik | `v_kat_gelir`, `v_kritik_stok` |
+| 12 | Garson · menüde kilitli **Yönetim** | Tıkla (veya adrese `#/yonetim` yaz) | ⛔ "Bu sayfaya erişim yetkiniz yok" ve uyarı bildirimi | API `enAz()` 403, veritabanı rolü `garson_app` |
 
 - 3. adımdan sonra 5 dakika içinde 5. adıma geçin. Süre dolarsa masa Root sırasının sonuna geçer.
 - Zaman kalırsa simülasyon sekmesini 30 saniye gösterin. **En sonda açın**, çünkü yeni veri üretir.

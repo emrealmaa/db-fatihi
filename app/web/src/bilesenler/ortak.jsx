@@ -29,6 +29,7 @@ const IKONLAR = {
     menu: 'M4 7h16M4 12h16M4 17h16',
     kapat: 'M6 6l12 12M18 6L6 18',
     cikis: 'M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4',
+    kilit: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',
 };
 export function Ikon({ ad, boyut = 20 }) {
     return (

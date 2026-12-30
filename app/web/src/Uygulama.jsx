@@ -11,6 +11,7 @@ import Kasa from './sayfalar/Kasa.jsx';
 import Raporlar from './sayfalar/Raporlar.jsx';
 import Yonetim from './sayfalar/Yonetim.jsx';
 import Simulasyon from './sayfalar/Simulasyon.jsx';
+import Yetkisiz from './sayfalar/Yetkisiz.jsx';
 
 const SAYFALAR = [
     { yol: 'masalar', ad: 'Masalar', rol: 'GARSON', bilesen: Masalar },
@@ -40,10 +41,15 @@ export default function Uygulama() {
 
     if (!personel) return <Giris />;
 
-    const erisilebilir = SAYFALAR.filter((s) => yetkili(s.rol));
-    const [yol, ...parametreler] = hash.split('/');
-    const sayfa = erisilebilir.find((s) => s.yol === yol) || erisilebilir[0];
+    const [istenen, ...parametreler] = hash.split('/');
+    const yol = istenen === 'admin' ? 'yonetim' : istenen;   // #/admin de yönetim sayfasıdır
+    const sayfa = SAYFALAR.find((s) => s.yol === yol) || SAYFALAR[0];
+    // Asıl engel API'de ve veritabanında; burada yetkisiz sayfa hiç yüklenmez, yerine açık bir uyarı gösterilir
+    const izinli = yetkili(sayfa.rol);
     const Sayfa = sayfa.bilesen;
+
+    // Sonraki personel, öncekinin kaldığı (belki yetkisiz olduğu) sayfada başlamasın
+    const cikisYap = () => { window.location.hash = ''; cikis(); };
 
     return (
         <div className="kabuk">
@@ -57,20 +63,24 @@ export default function Uygulama() {
                     <Ikon ad={menuAcik ? 'kapat' : 'menu'} boyut={22} />
                 </button>
                 <nav className={`ana-menu ${menuAcik ? 'acik' : ''}`} onClick={() => setMenuAcik(false)}>
-                    {erisilebilir.map((s) => (
-                        <a key={s.yol} href={`#/${s.yol}`} className={s === sayfa ? 'secili' : ''}
-                           aria-current={s === sayfa ? 'page' : undefined}>{s.ad}</a>
+                    {SAYFALAR.map((s) => (
+                        <a key={s.yol} href={`#/${s.yol}`}
+                           className={`${s === sayfa ? 'secili' : ''} ${yetkili(s.rol) ? '' : 'kilitli'}`}
+                           title={yetkili(s.rol) ? undefined : `${ROL_ADI[s.rol]} yetkisi gerekir`}
+                           aria-current={s === sayfa ? 'page' : undefined}>
+                            {s.ad}{!yetkili(s.rol) && <Ikon ad="kilit" boyut={14} />}
+                        </a>
                     ))}
                 </nav>
                 <div className="kullanici">
                     <span className="kullanici-ad">{personel.ad} <small className="soluk">{ROL_ADI[personel.rol]}</small></span>
-                    <button className="dugme dugme-hafif dugme-kucuk cikis-dugme" onClick={cikis}>
+                    <button className="dugme dugme-hafif dugme-kucuk cikis-dugme" onClick={cikisYap}>
                         <Ikon ad="cikis" boyut={16} /> Çıkış
                     </button>
                 </div>
             </header>
-            <main className={sayfa.tamEkran ? 'icerik-tam' : 'icerik'}>
-                <Sayfa parametreler={parametreler} />
+            <main className={izinli && sayfa.tamEkran ? 'icerik-tam' : 'icerik'}>
+                {izinli ? <Sayfa parametreler={parametreler} /> : <Yetkisiz key={sayfa.yol} sayfa={sayfa} />}
             </main>
         </div>
     );

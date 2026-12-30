@@ -64,6 +64,9 @@ test('garson kasa ve yönetim uçlarına erişemez (403)', async () => {
     assert.equal((await istek('GET', '/hesaplar', null, 'garson')).durum, 403);
     assert.equal((await istek('GET', '/raporlar/kritik-stok', null, 'garson')).durum, 403);
     assert.equal((await istek('GET', '/raporlar/kritik-stok', null, 'kasiyer')).durum, 403);
+    const deneme = await istek('PATCH', '/yonetim/ayar', { giris_ucreti: 0 }, 'garson');
+    assert.equal(deneme.durum, 403);
+    assert.equal(deneme.govde.hata, 'Bu işlem için yetkiniz yok');
     assert.equal((await istek('GET', '/raporlar/kritik-stok', null, 'yonetici')).durum, 200);
 });
 
